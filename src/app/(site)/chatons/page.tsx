@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import AnimatedSection from "@/components/AnimatedSection";
 import KittenCard from "@/components/KittenCard";
 import GestationCountdown from "@/components/GestationCountdown";
 import LitterDevelopmentTimeline from "@/components/LitterDevelopmentTimeline";
 import { readKittens, readLitterStatus, readSite, type SiteData } from "@/lib/store";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Chatons disponibles — L'Eden d'Aslo",
-};
+  description:
+    "Les chatons Bengal disponibles à la réservation à L'Eden d'Aslo : photos, robe, date de naissance, tarifs et suivi de la portée en cours.",
+  path: "/chatons",
+});
 
 function PricingSection({ pricing }: { pricing: SiteData["pricing"] }) {
   return (

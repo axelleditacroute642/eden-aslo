@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import AnimatedSection from "@/components/AnimatedSection";
 import { readSite } from "@/lib/store";
 
-export const metadata: Metadata = { title: "Documentation officielle — L'Eden d'Aslo" };
+export const metadata: Metadata = pageMetadata({
+  title: "Documentation officielle — L'Eden d'Aslo",
+  description:
+    "Les documents officiels de la chatterie L'Eden d'Aslo : pedigrees, certificats vétérinaires, tests génétiques et attestations d'élevage.",
+  path: "/documentation",
+});
 
 export default async function DocumentationPage() {
   const site = await readSite();

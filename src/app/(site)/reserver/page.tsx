@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import AnimatedSection from "@/components/AnimatedSection";
 import { readSite } from "@/lib/store";
 import { sendReservationRequest } from "./actions";
 
-export const metadata: Metadata = { title: "Réserver un chaton — L'Eden d'Aslo" };
+export const metadata: Metadata = pageMetadata({
+  title: "Réserver un chaton — L'Eden d'Aslo",
+  description:
+    "Formulaire de réservation d'un chaton Bengal à L'Eden d'Aslo : envoyez votre demande, nous revenons vers vous rapidement.",
+  path: "/reserver",
+});
 
 const ERROR_MESSAGES: Record<string, string> = {
   missing: "Merci de renseigner votre nom, votre email et un message.",

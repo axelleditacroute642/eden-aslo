@@ -4,6 +4,7 @@ import "../globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
+import { SITE_URL } from "@/lib/site-url";
 
 export const dynamic = "force-dynamic";
 
@@ -30,10 +31,13 @@ const description =
   "L'Eden d'Aslo, chatterie de Bengals : chatons disponibles, documentation officielle, galerie et contact.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://eden-aslo.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title,
   description,
   openGraph: {
+    type: "website",
+    siteName: "L'Eden d'Aslo",
+    locale: "fr_FR",
     title,
     description,
   },

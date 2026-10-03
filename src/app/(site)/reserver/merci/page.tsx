@@ -1,8 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import AnimatedSection from "@/components/AnimatedSection";
 
-export const metadata: Metadata = { title: "Demande envoyée — L'Eden d'Aslo" };
+export const metadata: Metadata = pageMetadata({
+  title: "Demande envoyée — L'Eden d'Aslo",
+  description:
+    "Votre demande de réservation a bien été envoyée à la chatterie L'Eden d'Aslo.",
+  path: "/reserver/merci",
+  noIndex: true,
+});
 
 export default async function ReserverMerciPage({
   searchParams,

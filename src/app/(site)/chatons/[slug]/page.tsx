@@ -6,6 +6,7 @@ import PhotoCarousel from "@/components/PhotoCarousel";
 import GenealogyTree from "@/components/GenealogyTree";
 import { formatBirthDate, formatPrice, getAgeLabel, getKittenBySlug } from "@/lib/kittens";
 import { readSite } from "@/lib/store";
+import { coatLabel, pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -14,7 +15,28 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const kitten = await getKittenBySlug(slug);
-  return { title: kitten ? `${kitten.name} — L'Eden d'Aslo` : "Chaton introuvable" };
+  if (!kitten) {
+    return pageMetadata({
+      title: "Chaton introuvable — L'Eden d'Aslo",
+      description: "Ce chaton n'est plus disponible ou l'adresse est incorrecte.",
+      path: `/chatons/${slug}`,
+      noIndex: true,
+    });
+  }
+  const robe = coatLabel(kitten.coat);
+  const accord = kitten.sex === "Femelle" ? "née" : "né";
+  const description = [
+    `${kitten.name}, chaton Bengal`,
+    kitten.sex === "Indéterminé" ? "" : ` ${kitten.sex.toLowerCase()}`,
+    ` ${accord} le ${formatBirthDate(kitten.birthDate)} à la chatterie L'Eden d'Aslo`,
+    robe ? ` : robe ${robe}, photos et disponibilité.` : " : photos et disponibilité.",
+  ].join("");
+
+  return pageMetadata({
+    title: `${kitten.name} — Chaton Bengal — L'Eden d'Aslo`,
+    description,
+    path: `/chatons/${kitten.slug}`,
+  });
 }
 
 export default async function KittenPage({

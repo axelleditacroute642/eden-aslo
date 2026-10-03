@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import AnimatedSection from "@/components/AnimatedSection";
 import BreederCard from "@/components/BreederCard";
 import { readBreeders } from "@/lib/store";
 import type { Breeder } from "@/lib/breeders";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Nos reproducteurs — L'Eden d'Aslo",
-};
+  description:
+    "Les mâles et femelles Bengal reproducteurs de L'Eden d'Aslo : pedigree, robe, caractère et photos de chaque chat de l'élevage.",
+  path: "/reproducteurs",
+});
 
 function BreederGroup({ breeders }: { breeders: Breeder[] }) {
   const actifs = breeders.filter((b) => b.status === "actif");

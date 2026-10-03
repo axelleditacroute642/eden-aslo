@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import AnimatedSection from "@/components/AnimatedSection";
 import FaqAccordion from "@/components/FaqAccordion";
 import { readSite } from "@/lib/store";
 
-export const metadata: Metadata = { title: "FAQ — L'Eden d'Aslo" };
+export const metadata: Metadata = pageMetadata({
+  title: "FAQ — L'Eden d'Aslo",
+  description:
+    "Réponses aux questions fréquentes sur l'adoption d'un chaton Bengal : réservation, santé, caractère, livraison et vie quotidienne.",
+  path: "/faq",
+});
 
 export default async function FaqPage() {
   const site = await readSite();

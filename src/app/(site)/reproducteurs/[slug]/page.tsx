@@ -5,6 +5,7 @@ import AnimatedSection from "@/components/AnimatedSection";
 import PhotoCarousel from "@/components/PhotoCarousel";
 import { getAgeLabel, formatBirthDate } from "@/lib/kittens";
 import { getBreederBySlug } from "@/lib/breeders";
+import { coatLabel, pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -13,7 +14,24 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const breeder = await getBreederBySlug(slug);
-  return { title: breeder ? `${breeder.name} — L'Eden d'Aslo` : "Reproducteur introuvable" };
+  if (!breeder) {
+    return pageMetadata({
+      title: "Reproducteur introuvable — L'Eden d'Aslo",
+      description: "Ce reproducteur n'existe pas ou l'adresse est incorrecte.",
+      path: `/reproducteurs/${slug}`,
+      noIndex: true,
+    });
+  }
+  const robe = coatLabel(breeder.coat);
+  const description =
+    `${breeder.name}, ${breeder.role.toLowerCase()} Bengal de la chatterie L'Eden d'Aslo` +
+    (robe ? ` : robe ${robe}, pedigree et photos.` : " : pedigree et photos.");
+
+  return pageMetadata({
+    title: `${breeder.name} — ${breeder.role} Bengal — L'Eden d'Aslo`,
+    description,
+    path: `/reproducteurs/${breeder.slug}`,
+  });
 }
 
 export default async function BreederPage({

@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import AnimatedSection from "@/components/AnimatedSection";
 import Gallery, { type Photo } from "@/components/Gallery";
 import { readGallery } from "@/lib/store";
 
-export const metadata: Metadata = { title: "Galerie — L'Eden d'Aslo" };
+export const metadata: Metadata = pageMetadata({
+  title: "Galerie — L'Eden d'Aslo",
+  description:
+    "Galerie photos de nos chats et chatons Bengal : robes rosettes et marbrées, portées et moments de vie à la chatterie L'Eden d'Aslo.",
+  path: "/galerie",
+});
 
 export default async function GaleriePage() {
   const galleryData = await readGallery();

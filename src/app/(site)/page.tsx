@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import AnimatedSection from "@/components/AnimatedSection";
@@ -5,6 +6,14 @@ import KittenCard from "@/components/KittenCard";
 import PlaceholderPhoto from "@/components/PlaceholderPhoto";
 import GestationCountdown from "@/components/GestationCountdown";
 import { readSite, readGallery, readKittens, readLitterStatus } from "@/lib/store";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "L'Eden d'Aslo — Chatterie de Bengals",
+  description:
+    "L'Eden d'Aslo, chatterie de Bengals : chatons disponibles, documentation officielle, galerie et contact.",
+  path: "/",
+});
 
 export default async function Home() {
   const [site, galleryData, kittens, litterStatus] = await Promise.all([

@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import AnimatedSection from "@/components/AnimatedSection";
 import { readSite } from "@/lib/store";
 
-export const metadata: Metadata = { title: "Contact — L'Eden d'Aslo" };
+export const metadata: Metadata = pageMetadata({
+  title: "Contact — L'Eden d'Aslo",
+  description:
+    "Contacter la chatterie L'Eden d'Aslo à Saint Priest (69) : email, WhatsApp, Instagram et horaires de visite sur rendez-vous.",
+  path: "/contact",
+});
 
 function instagramHandle(value: string) {
   return value.startsWith("@") ? value.slice(1) : value;
