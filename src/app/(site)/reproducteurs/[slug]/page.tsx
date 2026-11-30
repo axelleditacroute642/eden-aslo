@@ -110,7 +110,7 @@ export default async function BreederPage({
             {breeder.description}
           </p>
 
-          {characteristics.length > 0 && (
+          {(characteristics.length > 0 || tests.length > 0 || breeder.testsNote) && (
             <section className="mt-8 rounded-xl border border-eden-gold/25 bg-white overflow-hidden">
               <h2 className="px-5 py-3 font-heading text-lg bg-eden-cream-soft border-b border-eden-gold/20">
                 Caractéristiques
@@ -125,57 +125,49 @@ export default async function BreederPage({
                       <td className="px-5 py-2.5 text-eden-ink">{value}</td>
                     </tr>
                   ))}
+                  {tests.length > 0 && (
+                    <tr className="bg-eden-cream-soft/50">
+                      <th
+                        scope="colgroup"
+                        colSpan={2}
+                        className="px-5 pt-3 pb-1.5 text-left text-[11px] uppercase tracking-wider font-medium text-eden-ink/50"
+                      >
+                        Tests génétiques &amp; dépistages
+                      </th>
+                    </tr>
+                  )}
+                  {tests.map((t) => (
+                    <tr key={t.name}>
+                      <th scope="row" className="w-2/5 px-5 py-2.5 text-left font-normal text-eden-ink/55">
+                        {t.name}
+                      </th>
+                      <td className="px-5 py-2.5">
+                        <span
+                          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                            isGoodResult(t.result)
+                              ? "bg-eden-green/10 text-eden-green"
+                              : "bg-eden-gold/15 text-eden-ink/80"
+                          }`}
+                        >
+                          {isGoodResult(t.result) && <span aria-hidden="true">✓</span>}
+                          {t.result}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                  {breeder.testsNote && (
+                    <tr>
+                      <th scope="row" className="w-2/5 px-5 py-2.5 text-left font-normal text-eden-ink/55">
+                        {tests.length > 0 ? "Remarque" : "Santé"}
+                      </th>
+                      <td className="px-5 py-2.5 text-eden-ink/70 italic">{breeder.testsNote}</td>
+                    </tr>
+                  )}
                 </tbody>
               </table>
               {breeder.coat.description.trim() && (
                 <p className="px-5 py-4 border-t border-eden-gold/15 text-sm text-eden-ink/70 leading-relaxed">
                   {breeder.coat.description}
-                </p>
-              )}
-            </section>
-          )}
-
-          {(tests.length > 0 || breeder.testsNote) && (
-            <section className="mt-6 rounded-xl border border-eden-gold/25 bg-white overflow-hidden">
-              <h2 className="px-5 py-3 font-heading text-lg bg-eden-cream-soft border-b border-eden-gold/20">
-                Santé &amp; tests
-              </h2>
-              {tests.length > 0 && (
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="text-[11px] uppercase tracking-wider text-eden-ink/45">
-                      <th scope="col" className="px-5 pt-3 pb-1.5 text-left font-medium">Test</th>
-                      <th scope="col" className="px-5 pt-3 pb-1.5 text-right font-medium">Résultat</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-eden-gold/15">
-                    {tests.map((t) => (
-                      <tr key={t.name}>
-                        <td className="px-5 py-2.5 text-eden-ink">{t.name}</td>
-                        <td className="px-5 py-2.5 text-right">
-                          <span
-                            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                              isGoodResult(t.result)
-                                ? "bg-eden-green/10 text-eden-green"
-                                : "bg-eden-gold/15 text-eden-ink/80"
-                            }`}
-                          >
-                            {isGoodResult(t.result) && <span aria-hidden="true">✓</span>}
-                            {t.result}
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              )}
-              {breeder.testsNote && (
-                <p
-                  className={`px-5 py-3 text-sm text-eden-ink/65 italic ${
-                    tests.length > 0 ? "border-t border-eden-gold/15" : ""
-                  }`}
-                >
-                  {breeder.testsNote}
                 </p>
               )}
             </section>
