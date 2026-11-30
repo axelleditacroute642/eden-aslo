@@ -6,7 +6,7 @@ export type Breeder = {
   slug: string;
   name: string;
   sex: "Mâle" | "Femelle";
-  role: "Reproductrice" | "Reproducteur";
+  role: "Reproductrice" | "Reproducteur" | "Future reproductrice" | "Futur reproducteur";
   status: "actif" | "retraité";
   ownership: "maison" | "externe";
   birthDate: string;

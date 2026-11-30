@@ -67,6 +67,8 @@ export default async function AdminEditBreederPage({
             <select id="role" name="role" defaultValue={breeder.role} className={inputClass}>
               <option value="Reproductrice">Reproductrice</option>
               <option value="Reproducteur">Reproducteur</option>
+              <option value="Future reproductrice">Future reproductrice</option>
+              <option value="Futur reproducteur">Futur reproducteur</option>
             </select>
           </div>
 

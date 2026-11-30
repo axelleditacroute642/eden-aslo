@@ -30,6 +30,8 @@ export default function AdminNewBreederPage() {
           <select id="role" name="role" className={inputClass} defaultValue="Reproductrice">
             <option value="Reproductrice">Reproductrice</option>
             <option value="Reproducteur">Reproducteur</option>
+            <option value="Future reproductrice">Future reproductrice</option>
+            <option value="Futur reproducteur">Futur reproducteur</option>
           </select>
         </div>
 
