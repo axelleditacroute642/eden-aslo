@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { readKittens, readBreeders } from "@/lib/store";
+import { readKittens, readBreeders, readGalleryAlbums } from "@/lib/store";
 import { absoluteUrl } from "@/lib/site-url";
 
 /** Pages fixes du site, de la plus importante à la moins importante. */
@@ -20,7 +20,11 @@ const STATIC_PAGES: Array<{
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [kittens, breeders] = await Promise.all([readKittens(), readBreeders()]);
+  const [kittens, breeders, albums] = await Promise.all([
+    readKittens(),
+    readBreeders(),
+    readGalleryAlbums(),
+  ]);
   const lastModified = new Date();
 
   return [
@@ -42,6 +46,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.6,
+    })),
+    ...albums.map((album) => ({
+      url: absoluteUrl(`/galerie/${album.slug}`),
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
     })),
   ];
 }

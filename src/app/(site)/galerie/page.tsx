@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import AnimatedSection from "@/components/AnimatedSection";
-import Gallery, { type Photo } from "@/components/Gallery";
-import { readGallery } from "@/lib/store";
+import Gallery from "@/components/Gallery";
+import AlbumGrid from "@/components/AlbumGrid";
+import { rootPhotos } from "@/lib/gallery";
+import { albumCards, readAlbumSources } from "@/lib/gallery-data";
 
 export const metadata: Metadata = pageMetadata({
   title: "Galerie — L'Eden d'Aslo",
@@ -12,18 +14,23 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function GaleriePage() {
-  const galleryData = await readGallery();
+  const src = await readAlbumSources();
+  const albums = albumCards(src);
+  const photos = rootPhotos(src);
+
   return (
     <div className="mx-auto max-w-6xl px-6 py-16">
       <AnimatedSection>
         <h1 className="font-heading text-4xl mb-3">Galerie</h1>
         <p className="text-eden-ink/70 max-w-2xl mb-10">
-          Une exposition de nos chats et chatons, passés et actuels — cliquez
-          sur une photo pour l&apos;agrandir.
+          Une exposition de nos chats et chatons, passés et actuels — ouvrez un
+          dossier ou cliquez sur une photo pour l&apos;agrandir.
         </p>
       </AnimatedSection>
 
-      <Gallery photos={galleryData as Photo[]} />
+      <AlbumGrid albums={albums} />
+
+      {photos.length > 0 && <Gallery photos={photos} showFilters={albums.length === 0} />}
     </div>
   );
 }

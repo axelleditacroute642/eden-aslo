@@ -12,6 +12,8 @@ export type Photo = {
   category: "actuel" | "ancien";
   type: "chat" | "chaton";
   position?: PhotoPosition;
+  /** Dossier de la galerie où la photo est rangée (absent = racine). */
+  albumId?: string;
 };
 
 const FILTERS = [
@@ -20,7 +22,13 @@ const FILTERS = [
   { key: "ancien", label: "Anciens" },
 ] as const;
 
-export default function Gallery({ photos }: { photos: Photo[] }) {
+export default function Gallery({
+  photos,
+  showFilters = true,
+}: {
+  photos: Photo[];
+  showFilters?: boolean;
+}) {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]["key"]>("all");
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -38,7 +46,7 @@ export default function Gallery({ photos }: { photos: Photo[] }) {
 
   return (
     <div>
-      <div className="flex gap-2 mb-8">
+      <div className={showFilters ? "flex gap-2 mb-8" : "hidden"}>
         {FILTERS.map((f) => (
           <button
             key={f.key}

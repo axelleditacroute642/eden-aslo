@@ -7,6 +7,8 @@ import kittensFallback from "@/data/kittens.json";
 import galleryFallback from "@/data/gallery.json";
 import litterStatusFallback from "@/data/litter-status.json";
 import breedersFallback from "@/data/breeders.json";
+import albumsFallback from "@/data/gallery-albums.json";
+import type { GalleryAlbum } from "@/lib/gallery";
 
 export type SiteData = {
   _readme: string;
@@ -122,6 +124,14 @@ export function readGallery(): Promise<Photo[]> {
 
 export function writeGallery(data: Photo[]) {
   return writeKey("gallery.json", data);
+}
+
+export function readGalleryAlbums(): Promise<GalleryAlbum[]> {
+  return readKey("gallery-albums.json", albumsFallback as GalleryAlbum[]);
+}
+
+export function writeGalleryAlbums(data: GalleryAlbum[]) {
+  return writeKey("gallery-albums.json", data);
 }
 
 export function readLitterStatus(): Promise<LitterStatus> {
