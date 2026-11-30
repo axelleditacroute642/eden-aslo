@@ -163,3 +163,21 @@ export async function writeCache(key: string, data: unknown) {
     // le cache est facultatif
   }
 }
+
+/** Avis saisis à la main dans l'admin (copiés depuis Google). */
+export type ManualReview = {
+  id: string;
+  author: string;
+  rating: number;
+  text: string;
+  /** AAAA-MM-JJ */
+  date: string;
+};
+
+export function readReviews(): Promise<ManualReview[]> {
+  return readKey<ManualReview[]>("reviews.json", []);
+}
+
+export function writeReviews(data: ManualReview[]) {
+  return writeKey("reviews.json", data);
+}

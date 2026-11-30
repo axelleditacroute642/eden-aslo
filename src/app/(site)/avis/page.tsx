@@ -2,6 +2,15 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import AnimatedSection from "@/components/AnimatedSection";
 import { getGoogleReviews, type GoogleReview } from "@/lib/google-reviews";
+import { readReviews } from "@/lib/store";
+
+function monthLabel(date: string) {
+  const d = new Date(`${date}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+}
+
+const normalize = (s: string) => s.trim().toLowerCase();
 
 export const metadata: Metadata = pageMetadata({
   title: "Avis — L'Eden d'Aslo",
@@ -101,10 +110,22 @@ function ReviewCard({ review }: { review: GoogleReview }) {
 }
 
 export default async function AvisPage() {
-  const data = await getGoogleReviews();
+  const [data, manual] = await Promise.all([getGoogleReviews(), readReviews()]);
   const reviewsUrl = data?.reviewsUrl ?? data?.mapsUrl ?? FALLBACK_MAPS_URL;
   const writeUrl = data?.writeReviewUrl ?? data?.mapsUrl ?? FALLBACK_MAPS_URL;
-  const reviews = data?.reviews ?? [];
+  const googleReviews = data?.reviews ?? [];
+  const googleAuthors = new Set(googleReviews.map((r) => normalize(r.author)));
+  const manualReviews: GoogleReview[] = [...manual]
+    .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
+    .filter((r) => !googleAuthors.has(normalize(r.author)))
+    .map((r) => ({ author: r.author, rating: r.rating, text: r.text, when: monthLabel(r.date) }));
+  const reviews = [...googleReviews, ...manualReviews];
+
+  // note globale : celle de Google, sinon la moyenne des avis saisis
+  const rating =
+    data?.rating ??
+    (manual.length ? manual.reduce((sum, r) => sum + r.rating, 0) / manual.length : undefined);
+  const count = data?.count ?? manual.length;
 
   return (
     <div className="mx-auto max-w-5xl px-6 py-16">
@@ -121,18 +142,18 @@ export default async function AvisPage() {
         <div className="mb-10 flex flex-col gap-5 rounded-xl bg-eden-cream-soft border border-eden-gold/20 p-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
             <GoogleMark size={32} />
-            {data?.rating ? (
+            {rating ? (
               <div>
                 <p className="flex items-center gap-3">
                   <span className="font-heading text-3xl">
-                    {data.rating.toLocaleString("fr-FR", {
+                    {rating.toLocaleString("fr-FR", {
                       minimumFractionDigits: 1,
                       maximumFractionDigits: 1,
                     })}
                   </span>
-                  <Stars value={data.rating} size={20} />
+                  <Stars value={rating} size={20} />
                 </p>
-                <p className="text-sm text-eden-ink/60">{data.count} avis sur Google</p>
+                <p className="text-sm text-eden-ink/60">{count} avis sur Google</p>
               </div>
             ) : (
               <p className="text-eden-ink/70">Retrouvez tous nos avis sur Google.</p>
@@ -169,7 +190,7 @@ export default async function AvisPage() {
             ))}
           </div>
           <p className="mt-8 text-center text-xs text-eden-ink/50">
-            Avis publiés sur Google, mis à jour automatiquement.
+            Avis publiés sur Google.
           </p>
         </>
       )}

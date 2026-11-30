@@ -11,6 +11,7 @@ const SECTIONS = [
   { href: "/admin/contact", label: "Contact", desc: "Adresse, téléphone, email, réseaux" },
   { href: "/admin/chatons", label: "Chatons", desc: "Fiches, photos et généalogie" },
   { href: "/admin/galerie", label: "Galerie", desc: "Photos de la chatterie" },
+  { href: "/admin/avis", label: "Avis", desc: "Avis clients affichés sur la page Avis" },
 ];
 
 export default async function AdminDashboard() {
