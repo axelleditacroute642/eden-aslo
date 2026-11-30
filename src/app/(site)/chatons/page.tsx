@@ -5,6 +5,47 @@ import KittenCard from "@/components/KittenCard";
 import GestationCountdown from "@/components/GestationCountdown";
 import LitterDevelopmentTimeline from "@/components/LitterDevelopmentTimeline";
 import { readKittens, readLitterStatus, readSite, type SiteData } from "@/lib/store";
+import type { Kitten } from "@/lib/kittens";
+
+/** « Portée d'août 2026 », « Portée de mars 2027 »… d'après le mois de naissance. */
+function litterTitle(birthDate: string): string {
+  const label = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric" }).format(
+    new Date(birthDate)
+  );
+  return /^[aeiouyâéèêîôû]/i.test(label) ? `Portée d'${label}` : `Portée de ${label}`;
+}
+
+/** Les anciens chatons regroupés par portée (mois de naissance), la plus récente en premier. */
+function PastLitters({ kittens, headingLevel }: { kittens: Kitten[]; headingLevel: "h2" | "h3" }) {
+  const groups = new Map<string, Kitten[]>();
+  for (const k of kittens) {
+    const key = (k.birthDate || "").slice(0, 7);
+    groups.set(key, [...(groups.get(key) ?? []), k]);
+  }
+  const Heading = headingLevel;
+  return (
+    <div className="space-y-12">
+      {[...groups.entries()]
+        .sort(([a], [b]) => b.localeCompare(a))
+        .map(([key, litter]) => (
+          <section key={key}>
+            {key && (
+              <Heading className="font-heading text-2xl mb-6">
+                {litterTitle(litter[0].birthDate)}
+              </Heading>
+            )}
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {litter.map((k, i) => (
+                <AnimatedSection key={k.id} delay={(i % 3) * 0.08}>
+                  <KittenCard kitten={k} />
+                </AnimatedSection>
+              ))}
+            </div>
+          </section>
+        ))}
+    </div>
+  );
+}
 
 export const metadata: Metadata = pageMetadata({
   title: "Chatons disponibles — L'Eden d'Aslo",
@@ -91,13 +132,7 @@ export default async function ChatonsPage() {
             <p className="text-eden-ink/60 text-sm mb-8">
               En attendant, retrouvez les fiches de nos précédents chatons.
             </p>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {anciens.map((k, i) => (
-                <AnimatedSection key={k.id} delay={(i % 3) * 0.08}>
-                  <KittenCard kitten={k} />
-                </AnimatedSection>
-              ))}
-            </div>
+            <PastLitters kittens={anciens} headingLevel="h3" />
           </AnimatedSection>
         )}
 
@@ -118,13 +153,7 @@ export default async function ChatonsPage() {
         </AnimatedSection>
 
         {anciens.length > 0 ? (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {anciens.map((k, i) => (
-              <AnimatedSection key={k.id} delay={(i % 3) * 0.08}>
-                <KittenCard kitten={k} />
-              </AnimatedSection>
-            ))}
-          </div>
+          <PastLitters kittens={anciens} headingLevel="h2" />
         ) : (
           <p className="text-eden-ink/50">Aucun ancien chaton à afficher pour le moment.</p>
         )}
