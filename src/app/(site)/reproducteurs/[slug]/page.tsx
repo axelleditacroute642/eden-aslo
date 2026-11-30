@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import AnimatedSection from "@/components/AnimatedSection";
 import PhotoCarousel from "@/components/PhotoCarousel";
 import { getAgeLabel, formatBirthDate } from "@/lib/kittens";
-import { getBreederBySlug } from "@/lib/breeders";
+import { getBreederBySlug, isGoodResult } from "@/lib/breeders";
 import { coatLabel, pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -42,6 +42,19 @@ export default async function BreederPage({
   const { slug } = await params;
   const breeder = await getBreederBySlug(slug);
   if (!breeder) notFound();
+
+  const characteristics = (
+    [
+      ["Sexe", breeder.sex],
+      ["Rôle", breeder.role],
+      ["Date de naissance", breeder.birthDate ? `${formatBirthDate(breeder.birthDate)} (${getAgeLabel(breeder.birthDate)})` : ""],
+      ["Pedigree", breeder.pedigree],
+      ["Robe", breeder.coat.color],
+      ["Motif", breeder.coat.pattern],
+      ["Yeux", breeder.coat.eyeColor],
+    ] as const
+  ).filter(([, value]) => value?.trim());
+  const tests = breeder.tests ?? [];
 
   return (
     <div className="mx-auto max-w-5xl px-6 py-16">
@@ -97,34 +110,75 @@ export default async function BreederPage({
             {breeder.description}
           </p>
 
-          {(breeder.pedigree.trim() ||
-            breeder.coat.color.trim() ||
-            breeder.coat.eyeColor.trim() ||
-            breeder.coat.description.trim()) && (
-            <div className="mt-8 rounded-xl border border-eden-gold/20 divide-y divide-eden-gold/15 bg-white">
-              <h2 className="px-5 py-3 font-heading text-lg">
-                Caractéristiques du pelage
+          {characteristics.length > 0 && (
+            <section className="mt-8 rounded-xl border border-eden-gold/25 bg-white overflow-hidden">
+              <h2 className="px-5 py-3 font-heading text-lg bg-eden-cream-soft border-b border-eden-gold/20">
+                Caractéristiques
               </h2>
-              <dl className="px-5 py-4 space-y-2 text-sm">
-                {[
-                  ["Pedigree", breeder.pedigree],
-                  ["Robe", breeder.coat.color],
-                  ["Couleur des yeux", breeder.coat.eyeColor],
-                ]
-                  .filter(([, value]) => value.trim())
-                  .map(([label, value]) => (
-                    <div key={label} className="flex justify-between gap-4">
-                      <dt className="text-eden-ink/50">{label}</dt>
-                      <dd className="text-right">{value}</dd>
-                    </div>
+              <table className="w-full text-sm">
+                <tbody className="divide-y divide-eden-gold/15">
+                  {characteristics.map(([label, value]) => (
+                    <tr key={label}>
+                      <th scope="row" className="w-2/5 px-5 py-2.5 text-left font-normal text-eden-ink/55">
+                        {label}
+                      </th>
+                      <td className="px-5 py-2.5 text-eden-ink">{value}</td>
+                    </tr>
                   ))}
-                {breeder.coat.description.trim() && (
-                  <p className="pt-2 text-eden-ink/70 leading-relaxed">
-                    {breeder.coat.description}
-                  </p>
-                )}
-              </dl>
-            </div>
+                </tbody>
+              </table>
+              {breeder.coat.description.trim() && (
+                <p className="px-5 py-4 border-t border-eden-gold/15 text-sm text-eden-ink/70 leading-relaxed">
+                  {breeder.coat.description}
+                </p>
+              )}
+            </section>
+          )}
+
+          {(tests.length > 0 || breeder.testsNote) && (
+            <section className="mt-6 rounded-xl border border-eden-gold/25 bg-white overflow-hidden">
+              <h2 className="px-5 py-3 font-heading text-lg bg-eden-cream-soft border-b border-eden-gold/20">
+                Santé &amp; tests
+              </h2>
+              {tests.length > 0 && (
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="text-[11px] uppercase tracking-wider text-eden-ink/45">
+                      <th scope="col" className="px-5 pt-3 pb-1.5 text-left font-medium">Test</th>
+                      <th scope="col" className="px-5 pt-3 pb-1.5 text-right font-medium">Résultat</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-eden-gold/15">
+                    {tests.map((t) => (
+                      <tr key={t.name}>
+                        <td className="px-5 py-2.5 text-eden-ink">{t.name}</td>
+                        <td className="px-5 py-2.5 text-right">
+                          <span
+                            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                              isGoodResult(t.result)
+                                ? "bg-eden-green/10 text-eden-green"
+                                : "bg-eden-gold/15 text-eden-ink/80"
+                            }`}
+                          >
+                            {isGoodResult(t.result) && <span aria-hidden="true">✓</span>}
+                            {t.result}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+              {breeder.testsNote && (
+                <p
+                  className={`px-5 py-3 text-sm text-eden-ink/65 italic ${
+                    tests.length > 0 ? "border-t border-eden-gold/15" : ""
+                  }`}
+                >
+                  {breeder.testsNote}
+                </p>
+              )}
+            </section>
           )}
         </AnimatedSection>
       </div>

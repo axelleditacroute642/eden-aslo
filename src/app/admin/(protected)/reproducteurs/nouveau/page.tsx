@@ -85,6 +85,12 @@ export default function AdminNewBreederPage() {
         </div>
 
         <div className="sm:col-span-2">
+          <label className={labelClass} htmlFor="tests">Tests génétiques et dépistages</label>
+          <textarea id="tests" name="tests" rows={4} className={textareaClass} />
+          <p className="mt-1 text-xs text-slate-500">Une ligne par test, au format « Nom : résultat » (ex. « PK-Def : N/N »). Une ligne sans « : » s&apos;affiche comme remarque.</p>
+        </div>
+
+        <div className="sm:col-span-2">
           <label className={labelClass} htmlFor="photos">Photos</label>
           <input
             id="photos"

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { readBreeders } from "@/lib/store";
+import { formatTests } from "@/lib/breeders";
 import {
   updateBreeder,
   deleteBreeder,
@@ -118,6 +119,12 @@ export default async function AdminEditBreederPage({
           <div className="sm:col-span-2">
             <label className={labelClass} htmlFor="description">Description</label>
             <textarea id="description" name="description" defaultValue={breeder.description} rows={4} className={textareaClass} />
+          </div>
+
+          <div className="sm:col-span-2">
+            <label className={labelClass} htmlFor="tests">Tests génétiques et dépistages</label>
+            <textarea id="tests" name="tests" defaultValue={formatTests(breeder)} rows={4} className={textareaClass} />
+            <p className="mt-1 text-xs text-slate-500">Une ligne par test, au format « Nom : résultat » (ex. « PK-Def : N/N »). Une ligne sans « : » s&apos;affiche comme remarque.</p>
           </div>
         </div>
       </form>

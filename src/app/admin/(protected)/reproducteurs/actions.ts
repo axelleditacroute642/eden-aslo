@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { readBreeders, writeBreeders } from "@/lib/store";
 import { saveUploadedImage, deleteUploadedImage } from "@/lib/uploads";
-import type { Breeder } from "@/lib/breeders";
+import { parseTests, type Breeder } from "@/lib/breeders";
 
 function slugify(input: string): string {
   return input
@@ -61,6 +61,7 @@ export async function addBreeder(formData: FormData) {
       description: String(formData.get("coatDescription") ?? ""),
     },
     description: String(formData.get("description") ?? ""),
+    ...parseTests(String(formData.get("tests") ?? "")),
     photos,
   };
 
@@ -98,6 +99,7 @@ export async function updateBreeder(id: string, formData: FormData) {
       description: String(formData.get("coatDescription") ?? existing.coat.description),
     },
     description: String(formData.get("description") ?? existing.description),
+    ...(formData.has("tests") ? parseTests(String(formData.get("tests"))) : {}),
   };
 
   await writeBreeders(breeders);
@@ -110,9 +112,8 @@ export async function deleteBreeder(id: string) {
   const breeder = breeders.find((b) => b.id === id);
   if (!breeder) redirect("/admin/reproducteurs");
 
-  await Promise.all(breeder.photos.map((p) => deleteUploadedImage(p)));
-
   await writeBreeders(breeders.filter((b) => b.id !== id));
+  await Promise.all(breeder.photos.map((p) => deleteUploadedImage(p)));
   revalidatePath("/", "layout");
   redirect("/admin/reproducteurs");
 }
