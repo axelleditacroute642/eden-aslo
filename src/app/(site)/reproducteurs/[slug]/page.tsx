@@ -97,28 +97,35 @@ export default async function BreederPage({
             {breeder.description}
           </p>
 
-          <div className="mt-8 rounded-xl border border-eden-gold/20 divide-y divide-eden-gold/15 bg-white">
-            <h2 className="px-5 py-3 font-heading text-lg">
-              Caractéristiques du pelage
-            </h2>
-            <dl className="px-5 py-4 space-y-2 text-sm">
-              <div className="flex justify-between gap-4">
-                <dt className="text-eden-ink/50">Pedigree</dt>
-                <dd className="text-right">{breeder.pedigree}</dd>
-              </div>
-              <div className="flex justify-between gap-4">
-                <dt className="text-eden-ink/50">Robe</dt>
-                <dd className="text-right">{breeder.coat.color}</dd>
-              </div>
-              <div className="flex justify-between gap-4">
-                <dt className="text-eden-ink/50">Couleur des yeux</dt>
-                <dd className="text-right">{breeder.coat.eyeColor}</dd>
-              </div>
-              <p className="pt-2 text-eden-ink/70 leading-relaxed">
-                {breeder.coat.description}
-              </p>
-            </dl>
-          </div>
+          {(breeder.pedigree.trim() ||
+            breeder.coat.color.trim() ||
+            breeder.coat.eyeColor.trim() ||
+            breeder.coat.description.trim()) && (
+            <div className="mt-8 rounded-xl border border-eden-gold/20 divide-y divide-eden-gold/15 bg-white">
+              <h2 className="px-5 py-3 font-heading text-lg">
+                Caractéristiques du pelage
+              </h2>
+              <dl className="px-5 py-4 space-y-2 text-sm">
+                {[
+                  ["Pedigree", breeder.pedigree],
+                  ["Robe", breeder.coat.color],
+                  ["Couleur des yeux", breeder.coat.eyeColor],
+                ]
+                  .filter(([, value]) => value.trim())
+                  .map(([label, value]) => (
+                    <div key={label} className="flex justify-between gap-4">
+                      <dt className="text-eden-ink/50">{label}</dt>
+                      <dd className="text-right">{value}</dd>
+                    </div>
+                  ))}
+                {breeder.coat.description.trim() && (
+                  <p className="pt-2 text-eden-ink/70 leading-relaxed">
+                    {breeder.coat.description}
+                  </p>
+                )}
+              </dl>
+            </div>
+          )}
         </AnimatedSection>
       </div>
     </div>
