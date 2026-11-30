@@ -93,14 +93,16 @@ export default async function KittenPage({
             {kitten.sex} · {getAgeLabel(kitten.birthDate)}
           </p>
 
-          <div className="mt-6 inline-flex items-baseline gap-2 px-5 py-3 rounded-xl bg-eden-gold/15 border border-eden-gold/40">
-            <span className="text-sm uppercase tracking-wide text-eden-ink/60">
-              Prix
-            </span>
-            <span className="font-heading text-3xl text-eden-rust">
-              {formatPrice(kitten.price, kitten.currency)}
-            </span>
-          </div>
+          {kitten.status !== "vendu" && (
+            <div className="mt-6 inline-flex items-baseline gap-2 px-5 py-3 rounded-xl bg-eden-gold/15 border border-eden-gold/40">
+              <span className="text-sm uppercase tracking-wide text-eden-ink/60">
+                Prix
+              </span>
+              <span className="font-heading text-3xl text-eden-rust">
+                {formatPrice(kitten.price, kitten.currency)}
+              </span>
+            </div>
+          )}
 
           <p className="mt-6 leading-relaxed text-eden-ink/80">
             {kitten.description}
