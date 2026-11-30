@@ -202,12 +202,11 @@ export async function deleteKitten(id: string) {
     kitten.parents.mother.parents.mother.photoSeed,
   ];
 
+  await writeKittens(kittens.filter((k) => k.id !== id));
   await Promise.all([
     ...kitten.photos.map((p) => deleteUploadedImage(p)),
     ...portraitUrls.map((p) => deleteUploadedImage(p)),
   ]);
-
-  await writeKittens(kittens.filter((k) => k.id !== id));
   revalidatePath("/", "layout");
   redirect("/admin/chatons");
 }

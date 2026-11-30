@@ -1,6 +1,7 @@
 import path from "path";
 import { randomUUID } from "crypto";
 import { put, del } from "@vercel/blob";
+import { readBreeders, readGallery, readKittens, readSite } from "@/lib/store";
 
 const ALLOWED_IMAGE_EXT = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif"]);
 
@@ -19,8 +20,37 @@ export async function saveUploadedImage(
   return blob.url;
 }
 
+/** Toutes les adresses de fichiers encore utilisées quelque part sur le site. */
+async function referencedFiles(): Promise<Set<string>> {
+  const [gallery, kittens, breeders, site] = await Promise.all([
+    readGallery(),
+    readKittens(),
+    readBreeders(),
+    readSite(),
+  ]);
+  const urls = new Set<string>();
+  for (const p of gallery) urls.add(p.seed);
+  for (const k of kittens) {
+    k.photos.forEach((u) => urls.add(u));
+    for (const parent of [k.parents.father, k.parents.mother]) {
+      urls.add(parent.photoSeed);
+      urls.add(parent.parents.father.photoSeed);
+      urls.add(parent.parents.mother.photoSeed);
+    }
+  }
+  for (const b of breeders) b.photos.forEach((u) => urls.add(u));
+  for (const d of site.documents) if (d.url) urls.add(d.url);
+  return urls;
+}
+
+/**
+ * Supprime un fichier du stockage, sauf s'il est encore utilisé ailleurs
+ * (une même photo peut servir à la fois sur une fiche et dans la galerie).
+ * À appeler APRÈS avoir enregistré la modification qui retire la référence.
+ */
 export async function deleteUploadedImage(url: string | null | undefined) {
   if (!url || !url.includes("blob.vercel-storage.com")) return;
+  if ((await referencedFiles()).has(url)) return;
   try {
     await del(url);
   } catch {

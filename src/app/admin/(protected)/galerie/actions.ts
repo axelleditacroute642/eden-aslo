@@ -117,11 +117,12 @@ export async function updateGalleryPhoto(id: string, formData: FormData) {
   const index = gallery.findIndex((p) => p.id === id);
   if (index === -1) return;
 
+  let replaced: string | undefined;
   const file = formData.get("photo");
   if (file instanceof File && file.size > 0) {
     const url = await saveUploadedImage(file, "gallery");
     if (url) {
-      await deleteUploadedImage(gallery[index].seed);
+      replaced = gallery[index].seed;
       gallery[index].seed = url;
       gallery[index].position = undefined;
     }
@@ -135,6 +136,7 @@ export async function updateGalleryPhoto(id: string, formData: FormData) {
   if (formData.has("albumId")) gallery[index].albumId = readAlbumId(formData);
 
   await writeGallery(gallery);
+  await deleteUploadedImage(replaced);
   revalidatePath("/", "layout");
 }
 
@@ -143,7 +145,7 @@ export async function deleteGalleryPhoto(id: string) {
   const photo = gallery.find((p) => p.id === id);
   if (!photo) return;
 
-  await deleteUploadedImage(photo.seed);
   await writeGallery(gallery.filter((p) => p.id !== id));
+  await deleteUploadedImage(photo.seed);
   revalidatePath("/", "layout");
 }
