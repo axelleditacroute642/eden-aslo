@@ -7,6 +7,7 @@ const LINKS = [
   { href: "/chatons", label: "Nos Bengals" },
   { href: "/chatons#tarifs", label: "Tarifs" },
   { href: "/galerie", label: "Galerie" },
+  { href: "/avis", label: "Avis" },
   { href: "/documentation", label: "Documentation officielle" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },

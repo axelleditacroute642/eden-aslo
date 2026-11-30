@@ -149,3 +149,17 @@ export function readBreeders(): Promise<Breeder[]> {
 export function writeBreeders(data: Breeder[]) {
   return writeKey("breeders.json", data);
 }
+
+/** Petite mémoire à durée limitée (ex. avis Google), sans valeur par défaut. */
+export async function readCache<T>(key: string): Promise<T | null> {
+  return readKey<T | null>(key, null);
+}
+
+export async function writeCache(key: string, data: unknown) {
+  if (!redis) return;
+  try {
+    await redis.set(key, data);
+  } catch {
+    // le cache est facultatif
+  }
+}
