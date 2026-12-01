@@ -64,12 +64,12 @@ export default function Gallery({
         ))}
       </div>
 
-      <div className="columns-2 sm:columns-3 gap-4 [column-fill:_balance]">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
         {filtered.map((p, i) => (
           <button
             key={p.id}
             onClick={() => setOpenIndex(i)}
-            className="mb-4 block w-full group break-inside-avoid"
+            className="block w-full group"
           >
             <div className="overflow-hidden rounded-lg">
               <div className="transition-transform duration-500 group-hover:scale-110">
@@ -77,7 +77,7 @@ export default function Gallery({
                   seed={p.seed}
                   position={p.position}
                   rounded=""
-                  className={i % 3 === 0 ? "aspect-[3/4]" : "aspect-square"}
+                  className="aspect-square"
                 />
               </div>
             </div>
