@@ -18,6 +18,8 @@ export type GoogleReview = {
   text: string;
   when: string;
   publishTime?: string;
+  /** Photo jointe (avis saisis dans l'admin uniquement). */
+  photo?: string;
 };
 
 export type GoogleReviews = {

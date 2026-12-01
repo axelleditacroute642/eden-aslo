@@ -172,6 +172,8 @@ export type ManualReview = {
   text: string;
   /** AAAA-MM-JJ */
   date: string;
+  /** Photo jointe à l'avis (facultative). */
+  photo?: string;
 };
 
 export function readReviews(): Promise<ManualReview[]> {

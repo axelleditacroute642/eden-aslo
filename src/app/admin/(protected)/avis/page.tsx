@@ -11,6 +11,9 @@ import {
   textareaClass,
 } from "@/components/admin/ui";
 
+const fileInputClass =
+  "block w-full text-xs text-slate-600 file:mr-2 file:rounded-md file:border-0 file:bg-slate-100 file:px-2 file:py-1 file:text-xs file:font-medium hover:file:bg-slate-200";
+
 function ReviewFields({ review, prefix }: { review?: ManualReview; prefix: string }) {
   return (
     <>
@@ -67,6 +70,27 @@ function ReviewFields({ review, prefix }: { review?: ManualReview; prefix: strin
           rows={4}
           defaultValue={review?.text}
           className={textareaClass}
+        />
+      </div>
+      <div>
+        <label className={labelClass} htmlFor={`${prefix}-photo`}>
+          {review?.photo ? "Remplacer la photo" : "Photo (facultative)"}
+        </label>
+        {review?.photo && (
+          <div className="mb-2 flex items-center gap-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={review.photo} alt="" className="h-20 w-20 rounded-md object-cover" />
+            <label className="flex items-center gap-2 text-sm text-slate-600">
+              <input type="checkbox" name="removePhoto" /> Retirer la photo
+            </label>
+          </div>
+        )}
+        <input
+          id={`${prefix}-photo`}
+          name="photo"
+          type="file"
+          accept="image/*"
+          className={fileInputClass}
         />
       </div>
     </>

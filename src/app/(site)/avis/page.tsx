@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { pageMetadata } from "@/lib/seo";
 import AnimatedSection from "@/components/AnimatedSection";
 import { getGoogleReviews, type GoogleReview } from "@/lib/google-reviews";
@@ -105,6 +106,17 @@ function ReviewCard({ review }: { review: GoogleReview }) {
           {review.text}
         </p>
       )}
+      {review.photo && (
+        <div className="relative mt-4 aspect-[4/3] overflow-hidden rounded-lg">
+          <Image
+            src={review.photo}
+            alt={`Photo partagée par ${review.author}`}
+            fill
+            sizes="(min-width: 768px) 440px, 100vw"
+            className="object-cover"
+          />
+        </div>
+      )}
     </article>
   );
 }
@@ -118,7 +130,13 @@ export default async function AvisPage() {
   const manualReviews: GoogleReview[] = [...manual]
     .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
     .filter((r) => !googleAuthors.has(normalize(r.author)))
-    .map((r) => ({ author: r.author, rating: r.rating, text: r.text, when: monthLabel(r.date) }));
+    .map((r) => ({
+      author: r.author,
+      rating: r.rating,
+      text: r.text,
+      when: monthLabel(r.date),
+      photo: r.photo,
+    }));
   const reviews = [...googleReviews, ...manualReviews];
 
   // note globale : celle de Google, sinon la moyenne des avis saisis

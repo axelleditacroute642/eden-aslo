@@ -1,7 +1,7 @@
 import path from "path";
 import { randomUUID } from "crypto";
 import { put, del } from "@vercel/blob";
-import { readBreeders, readGallery, readKittens, readSite } from "@/lib/store";
+import { readBreeders, readGallery, readKittens, readReviews, readSite } from "@/lib/store";
 
 const ALLOWED_IMAGE_EXT = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif"]);
 
@@ -22,11 +22,12 @@ export async function saveUploadedImage(
 
 /** Toutes les adresses de fichiers encore utilisées quelque part sur le site. */
 async function referencedFiles(): Promise<Set<string>> {
-  const [gallery, kittens, breeders, site] = await Promise.all([
+  const [gallery, kittens, breeders, site, reviews] = await Promise.all([
     readGallery(),
     readKittens(),
     readBreeders(),
     readSite(),
+    readReviews(),
   ]);
   const urls = new Set<string>();
   for (const p of gallery) urls.add(p.seed);
@@ -40,6 +41,7 @@ async function referencedFiles(): Promise<Set<string>> {
   }
   for (const b of breeders) b.photos.forEach((u) => urls.add(u));
   for (const d of site.documents) if (d.url) urls.add(d.url);
+  for (const r of reviews) if (r.photo) urls.add(r.photo);
   return urls;
 }
 
