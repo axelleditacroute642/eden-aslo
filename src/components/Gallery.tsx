@@ -14,6 +14,8 @@ export type Photo = {
   position?: PhotoPosition;
   /** Dossier de la galerie où la photo est rangée (absent = racine). */
   albumId?: string;
+  /** Date de la photo (AAAA-MM-JJ…), pour l'ordre chronologique. */
+  takenAt?: string;
 };
 
 const FILTERS = [

@@ -3,7 +3,12 @@
 import { revalidatePath } from "next/cache";
 import { readGallery, writeGallery, readGalleryAlbums, writeGalleryAlbums } from "@/lib/store";
 import { saveUploadedImage, deleteUploadedImage } from "@/lib/uploads";
-import { descendantIds, uniqueAlbumSlug, type GalleryAlbum } from "@/lib/gallery";
+import { descendantIds, todayIso, uniqueAlbumSlug, type GalleryAlbum } from "@/lib/gallery";
+
+function readTakenAt(formData: FormData): string | undefined {
+  const v = String(formData.get("takenAt") ?? "").trim();
+  return /^d{4}-d{2}-d{2}$/.test(v) ? v : undefined;
+}
 
 function readAlbumId(formData: FormData): string | undefined {
   return String(formData.get("albumId") ?? "") || undefined;
@@ -106,6 +111,7 @@ export async function addGalleryPhoto(formData: FormData) {
     category: (String(formData.get("category") ?? "actuel") as "actuel" | "ancien"),
     type: (String(formData.get("type") ?? "chat") as "chat" | "chaton"),
     albumId: readAlbumId(formData),
+    takenAt: readTakenAt(formData) ?? todayIso(),
   });
 
   await writeGallery(gallery);
@@ -134,6 +140,7 @@ export async function updateGalleryPhoto(id: string, formData: FormData) {
   gallery[index].category = (String(formData.get("category") ?? gallery[index].category) as "actuel" | "ancien");
   gallery[index].type = (String(formData.get("type") ?? gallery[index].type) as "chat" | "chaton");
   if (formData.has("albumId")) gallery[index].albumId = readAlbumId(formData);
+  if (formData.has("takenAt")) gallery[index].takenAt = readTakenAt(formData);
 
   await writeGallery(gallery);
   await deleteUploadedImage(replaced);

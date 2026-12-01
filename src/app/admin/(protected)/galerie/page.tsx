@@ -12,7 +12,7 @@ import ConfirmDeleteButton from "@/components/admin/ConfirmDeleteButton";
 import PlaceholderPhoto from "@/components/PlaceholderPhoto";
 import PhotoPositionEditor from "@/components/admin/PhotoPositionEditor";
 import { pageTitleClass, cardClass, sectionTitleClass, labelClass, inputClass } from "@/components/admin/ui";
-import { albumTrail, childAlbums, type GalleryAlbum } from "@/lib/gallery";
+import { albumTrail, byDate, childAlbums, type GalleryAlbum } from "@/lib/gallery";
 import type { Photo } from "@/components/Gallery";
 import type { Kitten } from "@/lib/kittens";
 import type { Breeder } from "@/lib/breeders";
@@ -91,6 +91,15 @@ function PhotoCard({
         <PlaceholderPhoto seed={p.seed} rounded="rounded-md" className="aspect-square" />
       )}
       <input name="caption" defaultValue={p.caption} placeholder="Légende" className={inputClass} />
+      <label className="flex items-center gap-2 text-xs text-slate-500">
+        Date de la photo
+        <input
+          type="date"
+          name="takenAt"
+          defaultValue={p.takenAt?.slice(0, 10)}
+          className={inputClass}
+        />
+      </label>
       <AlbumSelect
         name="albumId"
         defaultValue={p.albumId}
@@ -172,7 +181,7 @@ export default async function AdminGaleriePage() {
   ]);
   const albumOptions = orderedAlbums(albums);
   const albumIds = new Set(albums.map((a) => a.id));
-  const loosePhotos = gallery.filter((p) => !p.albumId || !albumIds.has(p.albumId));
+  const loosePhotos = byDate(gallery.filter((p) => !p.albumId || !albumIds.has(p.albumId)));
 
 
   return (
@@ -293,6 +302,12 @@ export default async function AdminGaleriePage() {
             <input id="caption" name="caption" className={inputClass} />
           </div>
           <div className="sm:col-span-2">
+            <label className={labelClass} htmlFor="takenAt">
+              Date de la photo <span className="font-normal text-slate-400">(sinon : aujourd&apos;hui)</span>
+            </label>
+            <input id="takenAt" name="takenAt" type="date" className={inputClass} />
+          </div>
+          <div className="sm:col-span-2">
             <label className={labelClass} htmlFor="albumId">Dossier</label>
             <AlbumSelect
               id="albumId"
@@ -327,7 +342,7 @@ export default async function AdminGaleriePage() {
         ...albumOptions.map(({ album, path }) => ({
           key: album.id,
           title: path,
-          photos: gallery.filter((p) => p.albumId === album.id),
+          photos: byDate(gallery.filter((p) => p.albumId === album.id)),
         })),
       ]
         .filter((group) => group.photos.length > 0)

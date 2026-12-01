@@ -40,6 +40,8 @@ export type Kitten = {
   description: string;
   photos: string[];
   photoPositions?: Record<string, PhotoPosition>;
+  /** Date de chaque photo (adresse → AAAA-MM-JJ), pour l'ordre de la galerie. */
+  photoDates?: Record<string, string>;
   parents: {
     father: Parent;
     mother: Parent;

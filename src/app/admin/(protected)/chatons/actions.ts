@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { readKittens, writeKittens, writeLitterStatus, type LitterStatus } from "@/lib/store";
 import { saveUploadedImage, deleteUploadedImage } from "@/lib/uploads";
+import { todayIso } from "@/lib/gallery";
 import type { Kitten, Parent, Grandparent } from "@/lib/kittens";
 
 function slugify(input: string): string {
@@ -126,6 +127,7 @@ export async function addKitten(formData: FormData) {
   }
 
   const kitten: Kitten = {
+    photoDates: Object.fromEntries(photos.map((u) => [u, todayIso()])),
     id,
     slug,
     name,
@@ -233,7 +235,10 @@ export async function addKittenPhotos(id: string, formData: FormData) {
   for (const f of formData.getAll("photos")) {
     if (f instanceof File) {
       const url = await saveUploadedImage(f, "kittens");
-      if (url) kittens[index].photos.push(url);
+      if (url) {
+        kittens[index].photos.push(url);
+        kittens[index].photoDates = { ...kittens[index].photoDates, [url]: todayIso() };
+      }
     }
   }
 

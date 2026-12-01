@@ -80,6 +80,18 @@ export function descendantIds(albums: GalleryAlbum[], id: string): Set<string> {
 }
 
 /** Les photos affichées dans un dossier : fiche liée + photos ajoutées au dossier. */
+/** Des plus anciennes aux plus récentes ; les photos sans date restent devant, dans leur ordre. */
+export function byDate(photos: Photo[]): Photo[] {
+  return photos
+    .map((p, i) => ({ p, i }))
+    .sort((a, b) => (a.p.takenAt ?? "").localeCompare(b.p.takenAt ?? "") || a.i - b.i)
+    .map(({ p }) => p);
+}
+
+export function todayIso(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
 export function albumPhotos(album: GalleryAlbum, src: AlbumSources): Photo[] {
   const linked: Photo[] = [];
   const kitten = album.linkedKittenId
@@ -94,6 +106,7 @@ export function albumPhotos(album: GalleryAlbum, src: AlbumSources): Photo[] {
         category: kitten.status === "vendu" ? "ancien" : "actuel",
         type: "chaton",
         position: kitten.photoPositions?.[seed],
+        takenAt: kitten.photoDates?.[seed],
       })
     );
   }
@@ -115,17 +128,19 @@ export function albumPhotos(album: GalleryAlbum, src: AlbumSources): Photo[] {
 
   const own = src.photos.filter((p) => p.albumId === album.id);
   const seen = new Set<string>();
-  return [...own, ...linked].filter((p) => {
-    if (seen.has(p.seed)) return false;
-    seen.add(p.seed);
-    return true;
-  });
+  return byDate(
+    [...own, ...linked].filter((p) => {
+      if (seen.has(p.seed)) return false;
+      seen.add(p.seed);
+      return true;
+    })
+  );
 }
 
 /** Les photos rangées hors de tout dossier existant. */
 export function rootPhotos(src: AlbumSources): Photo[] {
   const ids = new Set(src.albums.map((a) => a.id));
-  return src.photos.filter((p) => !p.albumId || !ids.has(p.albumId));
+  return byDate(src.photos.filter((p) => !p.albumId || !ids.has(p.albumId)));
 }
 
 /** Nombre total de photos et photo de couverture, sous-dossiers compris. */
@@ -141,7 +156,8 @@ export function albumSummary(
     if (!a) continue;
     const photos = albumPhotos(a, src);
     count += photos.length;
-    cover ??= photos[0];
+    // couverture : la photo la plus récente
+    cover ??= photos[photos.length - 1];
   }
   return { count, cover };
 }
