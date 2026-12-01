@@ -80,11 +80,11 @@ export function descendantIds(albums: GalleryAlbum[], id: string): Set<string> {
 }
 
 /** Les photos affichées dans un dossier : fiche liée + photos ajoutées au dossier. */
-/** Des plus anciennes aux plus récentes ; les photos sans date restent devant, dans leur ordre. */
+/** Des plus récentes aux plus anciennes ; les photos sans date passent à la fin, dans leur ordre. */
 export function byDate(photos: Photo[]): Photo[] {
   return photos
     .map((p, i) => ({ p, i }))
-    .sort((a, b) => (a.p.takenAt ?? "").localeCompare(b.p.takenAt ?? "") || a.i - b.i)
+    .sort((a, b) => (b.p.takenAt ?? "").localeCompare(a.p.takenAt ?? "") || a.i - b.i)
     .map(({ p }) => p);
 }
 
@@ -157,7 +157,7 @@ export function albumSummary(
     const photos = albumPhotos(a, src);
     count += photos.length;
     // couverture : la photo la plus récente
-    cover ??= photos[photos.length - 1];
+    cover ??= photos[0];
   }
   return { count, cover };
 }
