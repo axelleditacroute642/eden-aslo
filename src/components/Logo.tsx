@@ -12,8 +12,8 @@ function FullMark({ dark }: { dark: boolean }) {
   const bengal = dark ? "#D6AC55" : "#9C8A5C";
 
   return (
-    <svg viewBox="0 0 100 100" role="img" aria-label="l'Eden d'Aslo" className="shrink-0">
-      <title>l&apos;Eden d&apos;Aslo</title>
+    <svg viewBox="0 0 100 100" role="img" aria-label="L'Eden d'Aslo" className="shrink-0">
+      <title>L&apos;Eden d&apos;Aslo</title>
       <circle cx="50" cy="50" r="45" fill="none" stroke={ring} strokeWidth="2.2" />
       <circle cx="50" cy="50" r="39" fill="none" stroke={ring} strokeWidth="0.7" opacity="0.6" />
       <text
@@ -53,8 +53,8 @@ function HeaderMark({ dark }: { dark: boolean }) {
   const leaves = dark ? "#7EAF88" : "#2E6B45";
 
   return (
-    <svg viewBox="0 0 100 100" width="48" height="48" role="img" aria-label="l'Eden d'Aslo" className="shrink-0">
-      <title>l&apos;Eden d&apos;Aslo</title>
+    <svg viewBox="0 0 100 100" width="48" height="48" role="img" aria-label="L'Eden d'Aslo" className="shrink-0">
+      <title>L&apos;Eden d&apos;Aslo</title>
       <circle cx="50" cy="50" r="45" fill="none" stroke={ring} strokeWidth="2.6" />
       <text
         x="50"

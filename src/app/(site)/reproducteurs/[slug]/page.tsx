@@ -100,7 +100,7 @@ export default async function BreederPage({
             {breeder.birthDate && (
               <>
                 {" "}
-                · {getAgeLabel(breeder.birthDate)} · né(e) le{" "}
+                · {getAgeLabel(breeder.birthDate)} · {breeder.sex === "Mâle" ? "né" : "née"} le{" "}
                 {formatBirthDate(breeder.birthDate)}
               </>
             )}

@@ -16,7 +16,7 @@ const normalize = (s: string) => s.trim().toLowerCase();
 export const metadata: Metadata = pageMetadata({
   title: "Avis — L'Eden d'Aslo",
   description:
-    "Les avis Google des familles qui ont adopté un chaton Bengal à la chatterie L'Eden d'Aslo, à Saint Priest (69).",
+    "Les avis Google des familles qui ont adopté un chaton Bengal à la chatterie L'Eden d'Aslo, à Saint-Priest (69).",
   path: "/avis",
 });
 

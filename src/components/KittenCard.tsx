@@ -47,7 +47,7 @@ export default function KittenCard({ kitten }: { kitten: Kitten }) {
             </span>
           </div>
           <p className="mt-1 text-sm text-eden-ink/70">
-            {kitten.coat.color} · {getAgeLabel(kitten.birthDate)}
+            {kitten.coat.color} · {kitten.status === "vendu" ? "Départ à 3 mois" : getAgeLabel(kitten.birthDate)}
           </p>
           <span className="mt-3 inline-block text-sm text-eden-rust font-medium group-hover:translate-x-1 transition-transform">
             Découvrir sa fiche →

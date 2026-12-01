@@ -30,7 +30,7 @@ export default async function ReserverMerciPage({
           href="/chatons"
           className="inline-block px-6 py-3 rounded-full bg-eden-rust text-eden-cream hover:bg-eden-rust/90 hover:scale-105 transition-all"
         >
-          Retour aux chatons disponibles
+          Retour aux chatons
         </Link>
       </AnimatedSection>
     </div>

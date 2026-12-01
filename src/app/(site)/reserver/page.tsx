@@ -50,14 +50,14 @@ export default async function ReserverPage({
           href="/chatons"
           className="inline-block text-sm text-eden-rust mb-6 hover:translate-x-[-4px] transition-transform"
         >
-          ← Retour aux chatons disponibles
+          ← Retour aux chatons
         </Link>
         <h1 className="font-heading text-4xl mb-3">
           {chaton ? `Réserver ${chaton}` : "Demande de réservation"}
         </h1>
         <p className="text-eden-ink/70 mb-8">
           Complétez ce formulaire, nous vous répondrons rapidement par email.
-          Vous pouvez aussi nous appeler au {contact.phone}.
+          Vous pouvez aussi nous appeler au {contact.phone || contact.socials.whatsapp}.
         </p>
       </AnimatedSection>
 

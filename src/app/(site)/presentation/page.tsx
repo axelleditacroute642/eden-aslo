@@ -7,7 +7,7 @@ import { readSite } from "@/lib/store";
 export const metadata: Metadata = pageMetadata({
   title: "Présentation — L'Eden d'Aslo",
   description:
-    "Découvrez la chatterie L'Eden d'Aslo à Saint Priest (69) : notre élevage familial de chats Bengal, nos valeurs et nos conditions d'élevage.",
+    "Découvrez la chatterie L'Eden d'Aslo à Saint-Priest (69) : notre élevage familial de chats Bengal, nos valeurs et nos conditions d'élevage.",
   path: "/presentation",
 });
 

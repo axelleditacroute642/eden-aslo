@@ -6,7 +6,7 @@ import { readSite } from "@/lib/store";
 export const metadata: Metadata = pageMetadata({
   title: "Contact — L'Eden d'Aslo",
   description:
-    "Contacter la chatterie L'Eden d'Aslo à Saint Priest (69) : email, WhatsApp, Instagram et horaires de visite sur rendez-vous.",
+    "Contacter la chatterie L'Eden d'Aslo à Saint-Priest (69) : email, WhatsApp, Instagram et horaires de visite sur rendez-vous.",
   path: "/contact",
 });
 

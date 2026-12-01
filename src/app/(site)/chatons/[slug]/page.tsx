@@ -58,7 +58,7 @@ export default async function KittenPage({
           href="/chatons"
           className="inline-block text-sm text-eden-rust mb-6 hover:translate-x-[-4px] transition-transform"
         >
-          ← Retour aux chatons disponibles
+          ← Retour aux chatons
         </Link>
       </AnimatedSection>
 
@@ -90,7 +90,7 @@ export default async function KittenPage({
             </span>
           </div>
           <p className="mt-1 text-eden-ink/60">
-            {kitten.sex} · {getAgeLabel(kitten.birthDate)}
+            {kitten.sex} · {kitten.status === "vendu" ? "Départ à 3 mois" : getAgeLabel(kitten.birthDate)}
           </p>
 
           {kitten.status !== "vendu" && (
@@ -117,17 +117,21 @@ export default async function KittenPage({
                 <dt className="text-eden-ink/50">Couleur</dt>
                 <dd className="text-right">{kitten.coat.color}</dd>
               </div>
-              <div className="flex justify-between gap-4">
-                <dt className="text-eden-ink/50">Motif</dt>
-                <dd className="text-right">{kitten.coat.pattern}</dd>
-              </div>
+              {kitten.coat.pattern.trim() && (
+                <div className="flex justify-between gap-4">
+                  <dt className="text-eden-ink/50">Motif</dt>
+                  <dd className="text-right">{kitten.coat.pattern}</dd>
+                </div>
+              )}
               <div className="flex justify-between gap-4">
                 <dt className="text-eden-ink/50">Couleur des yeux</dt>
                 <dd className="text-right">{kitten.coat.eyeColor}</dd>
               </div>
-              <p className="pt-2 text-eden-ink/70 leading-relaxed">
-                {kitten.coat.description}
-              </p>
+              {kitten.coat.description.trim() && (
+                <p className="pt-2 text-eden-ink/70 leading-relaxed">
+                  {kitten.coat.description}
+                </p>
+              )}
             </dl>
           </div>
 
@@ -140,7 +144,7 @@ export default async function KittenPage({
                 Réserver {kitten.name}
               </Link>
               <p className="mt-2 text-xs text-eden-ink/50">
-                Ou par téléphone au {contact.phone} (à titre informatif).
+                Ou par téléphone au {contact.phone || contact.socials.whatsapp} (à titre informatif).
               </p>
             </>
           ) : (
