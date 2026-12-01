@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import AnimatedSection from "@/components/AnimatedSection";
-import { readSite } from "@/lib/store";
+import { readKittens, readSite } from "@/lib/store";
 import { sendReservationRequest } from "./actions";
 
 export const metadata: Metadata = pageMetadata({
@@ -17,6 +17,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   email: "L'adresse email saisie n'est pas valide.",
   send: "L'envoi a échoué, merci de réessayer ou de nous appeler directement.",
   config: "L'envoi d'email n'est pas encore configuré, merci de nous appeler directement.",
+  indisponible: "Ce chaton n'est plus disponible à la réservation.",
 };
 
 const FIELD =
@@ -28,8 +29,14 @@ export default async function ReserverPage({
 }: {
   searchParams: Promise<{ chaton?: string; error?: string }>;
 }) {
-  const { chaton, error } = await searchParams;
-  const site = await readSite();
+  const { chaton: requested, error } = await searchParams;
+  const [site, kittens] = await Promise.all([readSite(), readKittens()]);
+  const requestedKitten = requested
+    ? kittens.find((k) => k.name.trim().toLowerCase() === requested.trim().toLowerCase())
+    : undefined;
+  // un chaton réservé ou vendu ne peut plus être demandé
+  const unavailable = requestedKitten && requestedKitten.status !== "disponible" ? requestedKitten : undefined;
+  const chaton = unavailable ? undefined : requested;
   const { contact } = site;
 
   const defaultMessage = chaton
@@ -55,7 +62,14 @@ export default async function ReserverPage({
       </AnimatedSection>
 
       <AnimatedSection delay={0.1}>
-        {error && (
+        {unavailable && (
+          <div className="mb-6 rounded-xl border border-eden-gold/30 bg-eden-cream-soft px-4 py-3 text-sm text-eden-ink/80">
+            {unavailable.name} {unavailable.status === "vendu" ? "a déjà trouvé sa famille" : "est déjà réservé(e)"} et
+            n&apos;est plus disponible. Vous pouvez tout de même nous écrire pour un chaton
+            d&apos;une prochaine portée.
+          </div>
+        )}
+        {error && !unavailable && (
           <div className="mb-6 rounded-xl border border-eden-rust/40 bg-eden-rust/10 px-4 py-3 text-sm text-eden-rust">
             {ERROR_MESSAGES[error] ?? "Une erreur est survenue, merci de réessayer."}
           </div>

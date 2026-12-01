@@ -131,15 +131,32 @@ export default async function KittenPage({
             </dl>
           </div>
 
-          <Link
-            href={reserverHref}
-            className="mt-6 inline-block px-6 py-3 rounded-full bg-eden-rust text-eden-cream hover:bg-eden-rust/90 hover:scale-105 transition-all"
-          >
-            Réserver {kitten.name}
-          </Link>
-          <p className="mt-2 text-xs text-eden-ink/50">
-            Ou par téléphone au {contact.phone} (à titre informatif).
-          </p>
+          {kitten.status === "disponible" ? (
+            <>
+              <Link
+                href={reserverHref}
+                className="mt-6 inline-block px-6 py-3 rounded-full bg-eden-rust text-eden-cream hover:bg-eden-rust/90 hover:scale-105 transition-all"
+              >
+                Réserver {kitten.name}
+              </Link>
+              <p className="mt-2 text-xs text-eden-ink/50">
+                Ou par téléphone au {contact.phone} (à titre informatif).
+              </p>
+            </>
+          ) : (
+            <div className="mt-6 rounded-xl border border-eden-gold/25 bg-eden-cream-soft px-5 py-4">
+              <p className="font-medium">
+                {kitten.name} {kitten.status === "vendu" ? "a trouvé sa famille" : "est déjà réservé(e)"}.
+              </p>
+              <p className="mt-1 text-sm text-eden-ink/70">
+                Vous souhaitez un chaton de nos prochaines portées ?{" "}
+                <Link href="/contact" className="text-eden-rust underline underline-offset-2">
+                  Contactez-nous
+                </Link>
+                .
+              </p>
+            </div>
+          )}
         </AnimatedSection>
       </div>
 

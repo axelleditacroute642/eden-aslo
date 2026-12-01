@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { Resend } from "resend";
-import { readSite } from "@/lib/store";
+import { readKittens, readSite } from "@/lib/store";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -19,6 +19,17 @@ export async function sendReservationRequest(formData: FormData) {
 
   if (honeypot) {
     redirect(`/reserver/merci?${params.toString()}`);
+  }
+
+  // pas de réservation pour un chaton déjà réservé ou vendu
+  if (kitten) {
+    const match = (await readKittens()).find(
+      (k) => k.name.trim().toLowerCase() === kitten.toLowerCase()
+    );
+    if (match && match.status !== "disponible") {
+      params.set("error", "indisponible");
+      redirect(`/reserver?${params.toString()}`);
+    }
   }
 
   if (!name || !email || !message) {
